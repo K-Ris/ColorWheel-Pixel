@@ -1,0 +1,300 @@
+:root {
+  --bg: #141417;
+  --panel: #1e1e23;
+  --border: #3a3a42;
+  --text: #e8e8ec;
+  --text-dim: #a8a8b3;
+  --accent: #f4c95d;
+  /* dynamic, set by JS to match the selected base color */
+  --live: #f4c95d;
+  --live-dim: #f4c95d55;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+  height: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* ---- pixel-stepped corner utility ----
+   used instead of border-radius throughout, as the signature motif */
+.pixel-corners {
+  clip-path: polygon(
+    0 6px, 6px 6px, 6px 0,
+    calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%,
+    6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px)
+  );
+}
+
+.app {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 20px 18px 12px;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.topbar { text-align: center; margin-bottom: 8px; }
+
+.logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.25s ease;
+}
+
+.logo-px {
+  width: 12px;
+  height: 12px;
+  background: var(--live);
+  display: inline-block;
+  transition: background 0.25s ease;
+}
+
+.tagline {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
+  margin: 4px 0 0;
+}
+
+.stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding-top: 8px;
+}
+
+.wheel-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1;
+  touch-action: none;
+}
+
+#wheel {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  box-shadow: 0 0 0 3px var(--border), 0 0 26px -6px var(--live-dim);
+  transition: box-shadow 0.25s ease;
+}
+
+#pixelDots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.px-dot {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  box-shadow: 0 0 0 2px #0000008c, 0 0 0 3px #ffffffd0;
+}
+
+.px-dot.is-base {
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  box-shadow: 0 0 0 2px #000000, 0 0 0 4px #ffffff;
+  z-index: 2;
+}
+
+.controls {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field-label {
+  display: block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.seg-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--text-dim);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 10px 6px;
+  cursor: pointer;
+  clip-path: polygon(
+    0 5px, 5px 5px, 5px 0,
+    calc(100% - 5px) 0, calc(100% - 5px) 5px, 100% 5px,
+    100% calc(100% - 5px), calc(100% - 5px) calc(100% - 5px), calc(100% - 5px) 100%,
+    5px 100%, 5px calc(100% - 5px), 0 calc(100% - 5px)
+  );
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.seg-btn:active { transform: translateY(1px); }
+
+.seg-btn.is-active {
+  color: var(--bg);
+  background: var(--live);
+  border-color: var(--live);
+  font-weight: 700;
+}
+
+.base-readout {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 10px;
+}
+
+.swatch-lg {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px #000;
+}
+
+.readout-text { display: flex; flex-direction: column; gap: 4px; }
+
+.hex {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: var(--text-dim);
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 8px;
+}
+
+.chip {
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  height: 64px;
+  position: relative;
+  box-shadow: 0 0 0 1px #000000aa, inset 0 0 0 1px #ffffff14;
+}
+
+.chip .chip-label {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9.5px;
+  text-align: center;
+  padding: 3px 0;
+  background: #00000070;
+  color: #fff;
+}
+
+.hint {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  text-align: center;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.footer {
+  padding: 14px 0 6px;
+  display: flex;
+  justify-content: center;
+}
+
+.install-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--bg);
+  background: var(--accent);
+  border: none;
+  padding: 12px 20px;
+  cursor: pointer;
+  clip-path: polygon(
+    0 6px, 6px 6px, 6px 0,
+    calc(100% - 6px) 0, calc(100% - 6px) 6px, 100% 6px,
+    100% calc(100% - 6px), calc(100% - 6px) calc(100% - 6px), calc(100% - 6px) 100%,
+    6px 100%, 6px calc(100% - 6px), 0 calc(100% - 6px)
+  );
+}
+
+.install-btn:active { transform: translateY(1px); }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 12px);
+  background: var(--accent);
+  color: #14141a;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 9px 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  clip-path: polygon(
+    0 5px, 5px 5px, 5px 0,
+    calc(100% - 5px) 0, calc(100% - 5px) 5px, 100% 5px,
+    100% calc(100% - 5px), calc(100% - 5px) calc(100% - 5px), calc(100% - 5px) 100%,
+    5px 100%, 5px calc(100% - 5px), 0 calc(100% - 5px)
+  );
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 360px) {
+  .segmented { grid-template-columns: repeat(2, 1fr); }
+}

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pixel Wheel — color scheme picker</title>
+<meta name="description" content="A quick color wheel for picking analogous, complementary, triadic and rectangle schemes for pixel art.">
+<meta name="theme-color" content="#141417">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <h1 class="logo"><span class="logo-px"></span>PIXEL WHEEL</h1>
+    <p class="tagline">color schemes for pixel art</p>
+  </header>
+
+  <main class="stage">
+
+    <section class="wheel-wrap">
+      <canvas id="wheel" width="320" height="320"></canvas>
+      <div id="pixelDots"></div>
+    </section>
+
+    <section class="controls">
+
+      <div class="field">
+        <label class="field-label">scheme</label>
+        <div class="segmented" id="schemeSelect" role="tablist">
+          <button class="seg-btn is-active" data-scheme="analogous" role="tab" aria-selected="true">Analogous</button>
+          <button class="seg-btn" data-scheme="complementary" role="tab" aria-selected="false">Complementary</button>
+          <button class="seg-btn" data-scheme="triadic" role="tab" aria-selected="false">Triadic</button>
+          <button class="seg-btn" data-scheme="rectangle" role="tab" aria-selected="false">Rectangle</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">base color</label>
+        <div class="base-readout">
+          <span class="swatch-lg" id="baseSwatch"></span>
+          <div class="readout-text">
+            <span id="baseHex" class="hex">#000000</span>
+            <span id="baseHsl" class="sub">H 0 · S 0% · L 0%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">palette — tap to copy</label>
+        <div class="palette" id="palette"></div>
+      </div>
+
+      <p class="hint">Drag inside the wheel, or tap anywhere on it, to move the base color.</p>
+
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <button id="installBtn" class="install-btn" hidden>Install app</button>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast">copied</div>
+
+<script src="app.js"></script>
+</body>
+</html>
